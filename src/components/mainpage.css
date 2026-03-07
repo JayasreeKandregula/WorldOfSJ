@@ -1,0 +1,79 @@
+/* Global styles */
+body, html, .app-container {
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+  height: 100%;
+}
+
+.page-content {
+  padding: 20px;
+  margin-left: 0; /* Will be overridden for desktop */
+}
+
+/* Default: Mobile View (Sidebar) */
+.nav {
+  width: 200px;
+  background: linear-gradient(to bottom, gold, black);
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.nav-item {
+  padding: 20px;
+  color: white;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Desktop View (Top Nav) */
+@media (min-width: 768px) {
+  .nav {
+    height: 60px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: linear-gradient(to right, gold, black);
+  }
+
+  .nav-list {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+  }
+
+  .nav-item {
+    border-bottom: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0 30px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-item:last-child {
+    border-right: none;
+  }
+
+  .page-content {
+    margin-top: 60px;  /* space for top nav */
+  }
+}

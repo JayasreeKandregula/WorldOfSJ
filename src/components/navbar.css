@@ -1,0 +1,85 @@
+/* Basic styling */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to right, #FFDB58, #000000); /* Mustard → Black */
+  color: white;
+  padding: 1rem 2rem;
+  position: relative;
+}
+
+.navbar__logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  display: flex;
+}
+.navbar-logo{
+    border-radius: 50%;        /* Makes it circular */
+    object-fit: cover;
+    margin:24px 10px 24px 0 ;
+
+}
+.navbar-header-text{
+    padding-top:10px;
+}
+
+.navbar__links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.navbar__links a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.navbar__links a:hover {
+  color: #00bcd4;
+}
+
+/* Hamburger menu icon */
+.navbar__menu-icon {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.navbar__menu-icon .bar {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  border-radius: 2px;
+}
+
+/* Responsive styles */
+@media screen and (max-width: 768px) {
+  .navbar__menu-icon {
+    display: flex;
+  }
+
+  .navbar__links {
+    position: absolute;
+    top: 100%;
+    right: 2rem;
+    background-color: #333;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+    display: none;
+    z-index: 10;
+    border-radius: 5px;
+    min-width: 150px;
+  }
+
+  .navbar__links.open {
+    display: flex;
+  }
+
+  .navbar__links a {
+    padding: 0.5rem 0;
+    width: 100%;
+  }
+}

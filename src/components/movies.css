@@ -1,0 +1,98 @@
+.movie-card {
+  width: 300px;
+  height: 520px;
+  perspective: 1500px;
+  cursor: pointer;
+  margin: 1rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  outline: none;
+  user-select: none;
+  position: relative;
+}
+
+.movie-card__front,
+.movie-card__back {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+  position: absolute;
+  backface-visibility: hidden;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.movie-card__front {
+  transform: rotateY(0deg);
+  z-index: 2;
+}
+
+.movie-card__back {
+  transform: rotateY(180deg);
+  padding: 1rem 1.2rem;
+  box-sizing: border-box;
+  color: #333;
+  background: #f9f9f9;
+  text-align: center;
+}
+
+.movie-card.flipped .movie-card__front {
+  transform: rotateY(-180deg);
+  z-index: 1;
+}
+
+.movie-card.flipped .movie-card__back {
+  transform: rotateY(0deg);
+  z-index: 2;
+}
+
+.movie-card__image {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  display: block;
+}
+
+.movie-card__content {
+  padding: 1rem 1.2rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.movie-card__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.4rem;
+  color: #222;
+}
+
+.movie-card__rating {
+  margin-bottom: 0.8rem;
+}
+
+.star {
+  font-size: 1.2rem;
+  color: #ccc;
+  margin-right: 2px;
+}
+
+.star.filled {
+  color: #ffcc00;
+}
+
+.movie-card__description {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.4;
+  flex-grow: 1;
+}
+
+.movie-card__hint {
+  font-size: 0.75rem;
+  color: #aaa;
+  margin-top: 0.5rem;
+  user-select: none;
+}
